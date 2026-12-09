@@ -19,11 +19,12 @@ Licence texts: each Python package ships its own licence file inside its
 `*.dist-info` folder. The Windows build (`scripts/collect_licenses.py`) copies
 those files into `licenses/` next to the program.
 
-The PySide6 packages do not contain the LGPL and GPL texts themselves. A build
-that is given to other people must add `lgpl-3.0.txt` and `gpl-3.0.txt`
-(from <https://www.gnu.org/licenses/>) to that folder; the release workflow
-does this and refuses to publish without them. A plain local build prints a
-warning instead and is meant for your own testing only.
+The PySide6 packages do not contain the LGPL and GPL texts themselves, so this
+repository keeps verbatim copies from <https://www.gnu.org/licenses/> in
+`packaging/licenses/` (`lgpl-3.0.txt`, `gpl-3.0.txt`). The build copies them
+into `licenses/` as well and checks their SHA-256 hashes, so every build,
+local or released, carries them; the release build refuses to continue
+without them.
 
 ## Qt and the LGPL
 

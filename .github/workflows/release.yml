@@ -44,24 +44,12 @@ jobs:
           python -m ruff check .
           python -m pytest
 
-      # Qt is used under the LGPL, which requires its text (and the GPL's) to
-      # accompany the program. The PySide6 packages do not ship them.
-      - name: Fetch LGPL and GPL texts
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force dist/DocumentDiff/licenses | Out-Null
-          Invoke-WebRequest https://www.gnu.org/licenses/lgpl-3.0.txt -OutFile lgpl-3.0.txt
-          Invoke-WebRequest https://www.gnu.org/licenses/gpl-3.0.txt -OutFile gpl-3.0.txt
-          foreach ($file in "lgpl-3.0.txt", "gpl-3.0.txt") {
-            if ((Get-Item $file).Length -lt 5000) { throw "$file looks wrong" }
-          }
-
+      # -Release fails the build unless the LGPL and GPL texts (kept in
+      # packaging/licenses, checked by hash) are next to the program.
       - name: Build, self-check and package
         shell: pwsh
         run: |
-          ./scripts/build_windows.ps1
-          Copy-Item lgpl-3.0.txt, gpl-3.0.txt dist/DocumentDiff/licenses/
-          python scripts/collect_licenses.py dist/DocumentDiff --require-lgpl
+          ./scripts/build_windows.ps1 -Release
           $version = "${{ github.ref_name }}".TrimStart("v")
           $archive = "dist/DocumentDiff-$version-windows-x64.zip"
           Compress-Archive -Path dist/DocumentDiff -DestinationPath $archive

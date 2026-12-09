@@ -4,19 +4,19 @@ Usage::
 
     python scripts/collect_licenses.py DIST_FOLDER [--require-lgpl]
 
-Copies this project's LICENSE and third-party notices, and the licence files
-each bundled Python package ships in its ``*.dist-info`` folder, into
-``DIST_FOLDER/licenses``.
+Copies this project's LICENSE and third-party notices, the LGPL and GPL texts
+kept in ``packaging/licenses`` (the PySide6 wheels do not contain them), and
+the licence files each bundled Python package ships in its ``*.dist-info``
+folder, into ``DIST_FOLDER/licenses``.
 
-The PySide6 wheels do not contain the LGPL/GPL texts themselves. A build that
-is going to be given to other people must include them: put ``lgpl-3.0.txt``
-and ``gpl-3.0.txt`` into ``DIST_FOLDER/licenses`` (the release workflow
-downloads them from gnu.org). ``--require-lgpl`` makes this script fail when
-they are missing, so a release cannot be made without them.
+The LGPL/GPL copies are checked against the SHA-256 of the texts published at
+https://www.gnu.org/licenses/. ``--require-lgpl`` makes the script fail when
+they are missing or altered, so a release cannot be made without them.
 """
 
 from __future__ import annotations
 
+import hashlib
 import importlib.metadata
 import re
 import shutil
@@ -34,7 +34,14 @@ PACKAGES = (
     "pyinstaller",
 )
 LICENCE_FILE = re.compile(r"(?i)(licen[cs]e|copying|notice)")
-REQUIRED_FOR_RELEASE = ("lgpl-3.0.txt", "gpl-3.0.txt")
+GNU_TEXTS = {
+    "lgpl-3.0.txt": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+    "gpl-3.0.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+}
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def main(argv: list[str]) -> int:
@@ -48,6 +55,16 @@ def main(argv: list[str]) -> int:
     shutil.copyfile(ROOT / "LICENSE", target / "DocumentDiff-LICENSE.txt")
     shutil.copyfile(ROOT / "docs" / "THIRD_PARTY_NOTICES.md", target / "THIRD_PARTY_NOTICES.md")
 
+    problems = []
+    for name, expected in GNU_TEXTS.items():
+        source = ROOT / "packaging" / "licenses" / name
+        if not source.is_file():
+            problems.append(f"{name} is missing from packaging/licenses")
+        elif _sha256(source) != expected:
+            problems.append(f"{name} in packaging/licenses is not the gnu.org text")
+        else:
+            shutil.copyfile(source, target / name)
+
     for name in PACKAGES:
         distribution = importlib.metadata.distribution(name)
         folder = target / f"{name}-{distribution.version}"
@@ -59,13 +76,14 @@ def main(argv: list[str]) -> int:
                 copied += 1
         print(f"{name} {distribution.version}: {copied} licence file(s)")
 
-    missing = [name for name in REQUIRED_FOR_RELEASE if not (target / name).is_file()]
-    if missing:
-        message = f"missing in {target}: {', '.join(missing)}"
+    if problems:
+        message = "; ".join(problems)
         if "--require-lgpl" in argv:
             print(f"ERROR: {message}", file=sys.stderr)
             return 1
         print(f"WARNING: {message}. Fine for a local test build; not for distribution.")
+    else:
+        print("LGPL-3.0 and GPL-3.0 texts included.")
     return 0
 
 
