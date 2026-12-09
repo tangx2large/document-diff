@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.spec.bak
+.coverage
+htmlcov/
+
+# Generated at test/benchmark time; never commit real documents
+samples/
+tests/fixtures/generated/
+benchmarks/results/
+*.local.*
