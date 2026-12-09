@@ -101,10 +101,10 @@ Please read these; they are the cases where the result can mislead.
   cases are left as ordinary changes on purpose.
 * Size limits (to stay safe with hostile files): 200 MiB per file, 50 MiB for
   TXT, 5,000 PDF pages, 30 million characters of text.
-* **Only Windows has been tested** (Windows 10, Python 3.11). The code uses
-  nothing Windows-specific, but macOS and Linux are untested and therefore not
-  claimed as supported. Python 3.12 is exercised by the CI workflow, which has
-  not run yet because this repository has not been pushed anywhere.
+* **Only Windows has been tested**: Windows 10 with Python 3.11 by hand, and
+  GitHub's Windows runners with Python 3.11 and 3.12 in CI (tests and build).
+  The code uses nothing Windows-specific, but macOS and Linux are untested and
+  therefore not claimed as supported.
 
 ## Install and run
 
