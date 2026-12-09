@@ -1,0 +1,79 @@
+name: Release
+
+# Runs when a maintainer pushes a version tag (v0.1.0). It never runs by
+# itself: creating the tag is the explicit decision to publish.
+#
+# The release is created as a DRAFT. A maintainer reviews the attached build
+# and publishes it by hand.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      # The tests select Qt's offscreen platform themselves (tests/conftest.py).
+      # It is deliberately not set here: the build's self-check must start the
+      # window the way a user's computer would.
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: python -m pip install -e ".[dev,build]"
+
+      - name: Tag must match the package version
+        shell: pwsh
+        run: |
+          $version = python -c "import document_diff; print(document_diff.__version__)"
+          if ("v$version" -ne "${{ github.ref_name }}") {
+            throw "tag ${{ github.ref_name }} does not match package version $version"
+          }
+
+      - name: Lint and test
+        run: |
+          python -m ruff check .
+          python -m pytest
+
+      # Qt is used under the LGPL, which requires its text (and the GPL's) to
+      # accompany the program. The PySide6 packages do not ship them.
+      - name: Fetch LGPL and GPL texts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/DocumentDiff/licenses | Out-Null
+          Invoke-WebRequest https://www.gnu.org/licenses/lgpl-3.0.txt -OutFile lgpl-3.0.txt
+          Invoke-WebRequest https://www.gnu.org/licenses/gpl-3.0.txt -OutFile gpl-3.0.txt
+          foreach ($file in "lgpl-3.0.txt", "gpl-3.0.txt") {
+            if ((Get-Item $file).Length -lt 5000) { throw "$file looks wrong" }
+          }
+
+      - name: Build, self-check and package
+        shell: pwsh
+        run: |
+          ./scripts/build_windows.ps1
+          Copy-Item lgpl-3.0.txt, gpl-3.0.txt dist/DocumentDiff/licenses/
+          python scripts/collect_licenses.py dist/DocumentDiff --require-lgpl
+          $version = "${{ github.ref_name }}".TrimStart("v")
+          $archive = "dist/DocumentDiff-$version-windows-x64.zip"
+          Compress-Archive -Path dist/DocumentDiff -DestinationPath $archive
+          (Get-FileHash $archive -Algorithm SHA256).Hash.ToLower() + "  " + (Split-Path $archive -Leaf) |
+            Out-File -Encoding ascii "$archive.sha256"
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release create "${{ github.ref_name }}" `
+            (Get-ChildItem dist/*.zip, dist/*.sha256).FullName `
+            --draft --title "Document Diff ${{ github.ref_name }}" `
+            --notes "See CHANGELOG.md. Unsigned build: Windows SmartScreen may warn on first start. Verify the SHA-256 checksum after downloading."

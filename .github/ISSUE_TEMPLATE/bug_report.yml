@@ -1,0 +1,68 @@
+name: Bug report / 버그 신고
+description: Something is wrong or a comparison result is incorrect. 한국어로 작성하셔도 됩니다.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach real documents or paste text from them.**
+        실제 문서(계약서, 인사 서류 등)를 첨부하거나 본문을 붙여 넣지 마세요.
+        Reproduce the problem with a small file you wrote yourself, with invented content.
+        직접 만든 가상의 내용으로 재현해 주세요. Issues are public.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / 무슨 일이 있었나요
+      description: What the program showed, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce / 재현 방법
+      description: A minimal synthetic example. Two short text files are often enough.
+      placeholder: |
+        Old: "납품 기한은 30일 이내로 한다."
+        New: "납품 기한은 45일 이내로 한다."
+        Options: ignore whitespace on
+    validations:
+      required: true
+  - type: dropdown
+    id: formats
+    attributes:
+      label: Formats involved / 관련 형식
+      multiple: true
+      options: [TXT, DOCX, HWPX, PDF]
+    validations:
+      required: true
+  - type: input
+    id: producer
+    attributes:
+      label: Program that created the files / 문서를 만든 프로그램
+      description: For example "Hancom Office 2024", "Word 365", "printed to PDF from Chrome".
+  - type: textarea
+    id: notices
+    attributes:
+      label: Warnings shown / 표시된 경고
+      description: The contents of the "Warnings" tab, if any. It lists element names and counts, not your text.
+  - type: input
+    id: version
+    attributes:
+      label: Document Diff version / 버전
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows version / Windows 버전
+      placeholder: "Windows 10 22H2"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation / 확인
+      options:
+        - label: This issue contains no real, confidential or copyrighted document content. / 실제 문서 내용이 포함되어 있지 않습니다.
+          required: true

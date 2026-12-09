@@ -1,0 +1,28 @@
+name: Feature request / 기능 제안
+description: Suggest an improvement. 한국어로 작성하셔도 됩니다.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read the roadmap in `CHANGELOG.md` first.
+        Requests that need a network connection, telemetry or a paid service will be declined:
+        the program processes everything on the user's own computer.
+        네트워크 연결·사용 정보 수집·유료 서비스가 필요한 제안은 받지 않습니다.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do? / 어떤 작업을 하려고 하시나요
+      description: Describe the task, not only the solution. Do not paste real document text.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help? / 어떤 기능이 있으면 좋을까요
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: How do you manage today? / 지금은 어떻게 하고 계신가요
