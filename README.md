@@ -108,12 +108,24 @@ Please read these; they are the cases where the result can mislead.
 
 ## Install and run
 
+### Download (Windows)
+
+1. Download `DocumentDiff-<version>-windows-x64.zip` from the
+   [Releases page](https://github.com/tangx2large/document-diff/releases).
+2. Optionally check it against the `.sha256` file next to it:
+   `Get-FileHash DocumentDiff-0.1.0-windows-x64.zip -Algorithm SHA256`.
+3. Extract it to a short path such as `C:\DocumentDiff` and run
+   `DocumentDiff.exe`. No installation is needed.
+
+The program is not code-signed, so Windows SmartScreen may warn the first time
+it starts ("More info" → "Run anyway").
+
 ### From source (Windows)
 
 Requires Python 3.11 or newer.
 
 ```powershell
-git clone <repository-url> document-diff
+git clone https://github.com/tangx2large/document-diff.git
 cd document-diff
 py -m venv .venv
 .venv\Scripts\python -m pip install -e .
@@ -137,9 +149,7 @@ Try it without your own files:
 .venv\Scripts\document-diff samples\contract_v1.docx samples\contract_v2.hwpx
 ```
 
-### Windows program folder
-
-There is no published download yet. To build the program folder yourself:
+### Building the Windows program folder yourself
 
 ```powershell
 .venv\Scripts\python -m pip install -e ".[build]"

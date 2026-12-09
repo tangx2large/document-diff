@@ -22,7 +22,7 @@ Maintainers will delete attachments that look like real documents.
 Windows with Python 3.11 or newer (the only platform tested so far):
 
 ```powershell
-git clone <repository-url> document-diff
+git clone https://github.com/tangx2large/document-diff.git
 cd document-diff
 py -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"

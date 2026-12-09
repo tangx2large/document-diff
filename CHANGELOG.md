@@ -4,9 +4,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/). While the version
 is 0.x, anything may still change.
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-09
 
-First working version. Not yet published anywhere.
+First public version. Windows build attached to the GitHub release.
 
 ### Added
 
@@ -31,7 +31,7 @@ First working version. Not yet published anywhere.
   document generator, screenshot capture script, benchmark script.
 * CI workflow for GitHub Actions (tests on Python 3.11 and 3.12 and the
   Windows build with its self-check, on Windows runners) and a release
-  workflow that creates a draft release from a version tag (not yet run).
+  workflow that creates a draft release from a version tag.
 
 ### Known gaps
 
@@ -48,6 +48,6 @@ code exists and its tests pass.
 | --- | --- | --- |
 | 0.1.0 | Common model, TXT/DOCX parsers, comparison engine, unit tests, basic window | Done |
 | 0.2.0 | PDF/HWPX parsers, Korean normalisation, significant changes, HTML/JSON reports | Code and tests are already in 0.1.0. Still open: verification with HWPX files saved by Hancom Office and with a wider range of real PDFs |
-| 0.3.0 | Performance work, search and filters, two languages, Windows build, integration tests | Search, filters, languages, build script and integration tests are in 0.1.0. CI runs tests and the build on Windows. Still open: profiling on large real documents, a published build |
+| 0.3.0 | Performance work, search and filters, two languages, Windows build, integration tests | Search, filters, languages, build script and integration tests are in 0.1.0. CI runs tests and the build on Windows. A Windows build is published with 0.1.0. Still open: profiling on large real documents |
 | 1.0.0 | Security review, usability testing, complete documentation, formal release | Not started. Needs an independent security review and testing with real users |
 | Later | OCR for scanned PDFs, structural table comparison, equation comparison, visual page comparison, batch comparison | Not started |

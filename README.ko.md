@@ -70,12 +70,20 @@ Document Diff는 **PDF, DOCX, HWPX, TXT** 파일을 읽어 두 판본을 좌우�
 
 ## 설치와 실행
 
+### 내려받기 (Windows)
+
+1. [릴리스 페이지](https://github.com/tangx2large/document-diff/releases)에서 `DocumentDiff-<버전>-windows-x64.zip`을 내려받습니다.
+2. 필요하면 함께 올라간 `.sha256` 파일과 비교해 파일이 온전한지 확인합니다: `Get-FileHash DocumentDiff-0.1.0-windows-x64.zip -Algorithm SHA256`
+3. `C:\DocumentDiff`처럼 짧은 경로에 압축을 풀고 `DocumentDiff.exe`를 실행합니다. 설치 과정은 없습니다.
+
+코드 서명이 없으므로 처음 실행할 때 Windows SmartScreen 경고가 나올 수 있습니다("추가 정보" → "실행").
+
 ### 소스에서 실행 (Windows)
 
 Python 3.11 이상이 필요합니다.
 
 ```powershell
-git clone <저장소-주소> document-diff
+git clone https://github.com/tangx2large/document-diff.git
 cd document-diff
 py -m venv .venv
 .venv\Scripts\python -m pip install -e .
@@ -97,9 +105,7 @@ py -m venv .venv
 .venv\Scripts\document-diff samples\contract_v1.docx samples\contract_v2.hwpx
 ```
 
-### Windows 실행 폴더
-
-아직 공개된 다운로드는 없습니다. 실행 폴더를 직접 만들려면:
+### Windows 실행 폴더 직접 만들기
 
 ```powershell
 .venv\Scripts\python -m pip install -e ".[build]"
